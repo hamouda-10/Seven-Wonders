@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/montserrat/v31/JTUFjIg1_i6t8kCHKm459Wx7xQYXK0vOoz6jqyR9WXh0pg.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "Italianno";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/italianno/v18/dg4n_p3sv6gCJkwzT6RXiJwo.woff2")
+    format("woff2");
+}
+
+:root {
+  --ink: #f6ecf2;
+  --ink-muted: #b9a9b5;
+  --ink-dim: #8a7a88;
+  --bg: #0d0b14;
+  --surface: #151220;
+  --surface-elevated: #1c1829;
+  --hairline: rgba(246, 236, 242, 0.09);
+  --hairline-strong: rgba(246, 236, 242, 0.18);
+  --lantern-gold: #e6b97a;
+  --rose-stone: #c98a7c;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Cairo", "Montserrat", system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: "Amiri", Georgia, serif;
+}
+
+.font-body {
+  font-family: "Cairo", system-ui, sans-serif;
+}
+
+.font-qasr-nav {
+  font-family: "Cairo", "Montserrat", system-ui, sans-serif;
+}
+
+.font-monogram {
+  font-family: "Italianno", cursive;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   QASR — LANTERN ARCADE HERO (Exact Coordinate & Mask Specification)
+   ========================================================================== */
+
+.qasr-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 568px;
+  overflow: hidden;
+  background: var(--bg);
+  direction: ltr;
+  user-select: none;
+}
+
+.qasr-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.qasr-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(1440px * var(--u, 1));
+  height: calc(960px * var(--u, 1));
+  opacity: 0;
+  transition: opacity 0.7s ease-out;
+  will-change: transform, opacity;
+}
+
+.qasr-stage.is-ready .qasr-frame {
+  opacity: 1;
+}
+
+.qasr-stack {
+  position: absolute;
+  top: 0;
+  left: calc(-400px * var(--u, 1));
+  width: calc(2240px * var(--u, 1));
+  height: 100%;
+  pointer-events: none;
+}
+
+.qasr-layer {
+  position: absolute;
+  will-change: transform;
+  transform: translate3d(var(--tx, 0px), 0, 0);
+}
+
+.qasr-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.qasr-layer.sky {
+  left: 0;
+  top: 0;
+  width: calc(2240px * var(--u, 1));
+  height: calc(960px * var(--u, 1));
+}
+
+.qasr-layer.arcade {
+  left: calc(271.15px * var(--u, 1));
+  top: 0;
+  width: calc(1697.7px * var(--u, 1));
+  height: calc(960px * var(--u, 1));
+}
+
+.qasr-layer.statue {
+  left: calc(690.5px * var(--u, 1));
+  top: calc(226.4px * var(--u, 1));
+  width: calc(859.3px * var(--u, 1));
+  height: calc(570.6px * var(--u, 1));
+}
+
+/* Dark idle stack filters */
+#qasr-dark .qasr-layer.sky img {
+  filter: brightness(0.15) saturate(0.55);
+}
+
+#qasr-dark .qasr-layer.statue img {
+  filter: brightness(0.2) saturate(0.5);
+}
+
+#qasr-dark .qasr-layer.arcade img {
+  filter: brightness(0.42) saturate(0.6);
+}
+
+/* Lit reveal stack with measured radial lantern mask */
+#qasr-lit {
+  -webkit-mask-image: radial-gradient(
+    circle var(--r, 320px) at var(--mx, 1120px) var(--my, 470px),
+    #000 0%,
+    #000 22%,
+    rgba(0, 0, 0, 0.94) 30%,
+    rgba(0, 0, 0, 0.75) 40%,
+    rgba(0, 0, 0, 0.65) 48%,
+    rgba(0, 0, 0, 0.5) 58%,
+    rgba(0, 0, 0, 0.3) 68%,
+    rgba(0, 0, 0, 0.2) 75%,
+    rgba(0, 0, 0, 0.1) 85%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--r, 320px) at var(--mx, 1120px) var(--my, 470px),
+    #000 0%,
+    #000 22%,
+    rgba(0, 0, 0, 0.94) 30%,
+    rgba(0, 0, 0, 0.75) 40%,
+    rgba(0, 0, 0, 0.65) 48%,
+    rgba(0, 0, 0, 0.5) 58%,
+    rgba(0, 0, 0, 0.3) 68%,
+    rgba(0, 0, 0, 0.2) 75%,
+    rgba(0, 0, 0, 0.1) 85%,
+    transparent 100%
+  );
+  will-change: mask-image;
+}
+
+/* Cornice navigation */
+.qasr-nav {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.qasr-nav a {
+  position: absolute;
+  pointer-events: auto;
+  font-family: "Cairo", "Montserrat", system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.94;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 7px 6px;
+  margin: -7px 0 0 -6px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  transition: opacity 0.3s ease, color 0.25s ease;
+  text-shadow: 0 1px 14px rgba(13, 11, 20, 0.7);
+}
+
+.qasr-nav a:hover,
+.qasr-nav a:focus-visible {
+  opacity: 1;
+  color: #ffe9a6;
+  outline: none;
+}
+
+/* Script Q Monogram */
+.qasr-mono {
+  position: absolute;
+  z-index: 3;
+  font-family: "Italianno", cursive;
+  font-weight: 400;
+  color: var(--ink);
+  opacity: 0.95;
+  line-height: 1;
+  text-decoration: none;
+  padding: 6px 10px;
+  margin: -6px 0 0;
+  transform: translateX(-50%);
+  transition: opacity 0.3s ease, color 0.3s ease;
+  text-shadow: 0 2px 18px rgba(13, 11, 20, 0.85);
+}
+
+.qasr-mono:hover,
+.qasr-mono:focus-visible {
+  opacity: 1;
+  color: #ffe9a6;
+  outline: none;
+}
+
+/* Golden Lantern Cursor Orb */
+.qasr-orb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    circle,
+    #fffbe8 0%,
+    #ffe9a6 38%,
+    #ffcf5e 70%,
+    rgba(255, 196, 80, 0) 100%
+  );
+  box-shadow:
+    0 0 10px 3px rgba(255, 214, 120, 0.55),
+    0 0 26px 8px rgba(255, 190, 90, 0.22);
+  will-change: transform, opacity;
+}
+
+.qasr-orb.is-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .qasr-orb {
+    display: none !important;
+  }
+}
+
+/* Subtle bottom blend from hero night pool into deep editorial canvas */
+.qasr-bottom-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 92px;
+  background: linear-gradient(
+    to bottom,
+    rgba(13, 11, 20, 0) 0%,
+    rgba(13, 11, 20, 0.65) 68%,
+    #0d0b14 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Editorial Prose helpers */
+.editorial-hairline {
+  border-color: var(--hairline);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

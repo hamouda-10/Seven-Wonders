@@ -1,0 +1,8 @@
+{
+  "name": "قصر · موسوعة عجائب الدنيا والسياحة والتاريخ",
+  "description": "بوابة قصر التفاعلية وموسوعة السياحة والتاريخ وعجائب الدنيا السبع الجديدة والقديمة وحكاياتها المعمارية وصورها.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
